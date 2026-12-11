@@ -8,6 +8,7 @@ import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'models.dart';
+import 'risk.dart';
 
 /// Single source of truth. Persists to ONE JSON file inside the app's private
 /// sandbox (no network, no cloud, no analytics). Writes are atomic and keep a
@@ -18,6 +19,10 @@ class AppState extends ChangeNotifier {
 
   File? _file;
   Timer? _saveTimer;
+
+  /// Called after anything that changes the learned risky hours or the plans
+  /// (a craving, a slip, a plan edit) so reminders can be re-planned.
+  VoidCallback? onRiskDataChanged;
 
   Profile? profile;
   AppSettings settings = AppSettings();
@@ -133,6 +138,7 @@ class AppState extends ChangeNotifier {
     if (p == null) return;
     edit(p);
     _changed();
+    onRiskDataChanged?.call();
   }
 
   void updateSettings(void Function(AppSettings s) edit) {
@@ -205,6 +211,7 @@ class AppState extends ChangeNotifier {
       note: note,
     ));
     _changed();
+    onRiskDataChanged?.call();
   }
 
   void deleteCraving(String id) {
@@ -224,6 +231,7 @@ class AppState extends ChangeNotifier {
     }
     checkIns[dayKey(now)] = CheckIn(day: dayKey(now), smokeFree: false, mood: checkIns[dayKey(now)]?.mood, note: note);
     _changed();
+    onRiskDataChanged?.call();
   }
 
   void deleteSlip(String id) {
@@ -374,6 +382,9 @@ class AppState extends ChangeNotifier {
     }
     return m;
   }
+
+  /// The hours of day when cravings and slips cluster (empty until enough data).
+  List<int> get riskHours => RiskInsights.riskHours(cravings, slips);
 
   List<int> get cravingsByHour {
     final h = List<int>.filled(24, 0);

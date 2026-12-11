@@ -47,6 +47,8 @@ dependencies:
   audio_session: ^0.2.4
   sherpa_onnx: 1.13.8
   archive: ^4.7.1
+  url_launcher: ^6.3.3
+  quick_actions: ^1.1.1
 
 dev_dependencies:
   flutter_test:

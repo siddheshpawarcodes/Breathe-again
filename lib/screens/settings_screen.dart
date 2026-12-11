@@ -11,11 +11,13 @@ import '../widgets/glass.dart';
 import 'settings/about_page.dart';
 import 'settings/affirmations_page.dart';
 import 'settings/data_page.dart';
+import 'settings/plan_page.dart';
 import 'settings/privacy_page.dart';
 import 'settings/profile_page.dart';
 import 'settings/reminders_page.dart';
 import 'settings/settings_kit.dart';
 import 'settings/sound_page.dart';
+import 'settings/support_page.dart';
 import 'settings/voice_page.dart';
 
 /// Settings hub: a calm grid of tiles. Each tile opens its own tidy page.
@@ -31,6 +33,8 @@ class SettingsScreen extends StatelessWidget {
 
     final tiles = <_Tile>[
       _Tile(Icons.person_rounded, Icons.person_outline_rounded, 'Profile', p == null ? 'Set your quit date' : 'Quit ${DateFormat('d MMM').format(p.quitAt)}', const ProfilePage()),
+      _Tile(Icons.psychology_alt_rounded, Icons.route_rounded, 'My plan', (p?.plans.length ?? 0) == 0 ? 'Trigger plans' : '${p!.plans.length} trigger ${p.plans.length == 1 ? 'plan' : 'plans'}', const PlanPage()),
+      _Tile(Icons.volunteer_activism_rounded, Icons.favorite_border_rounded, 'Support', 'Quit aids, helplines', const SupportPage()),
       _Tile(Icons.record_voice_over_rounded, Icons.mic_none_rounded, 'Voice', s.voiceOn ? _voiceLabel(s) : 'Silent mode', const VoicePage()),
       _Tile(Icons.graphic_eq_rounded, Icons.landscape_outlined, 'Sound & scenes', 'Sound · ${_ambientName(s.ambientId)}', const SoundPage()),
       _Tile(Icons.notifications_active_rounded, Icons.notifications_none_rounded, 'Reminders', s.remindersOn ? 'Daily at ${TimeOfDay(hour: s.reminderHour, minute: s.reminderMinute).format(context)}' : 'Off', const RemindersPage()),
@@ -86,7 +90,7 @@ class SettingsScreen extends StatelessWidget {
           crossAxisCount: 2,
           mainAxisSpacing: 12,
           crossAxisSpacing: 12,
-          childAspectRatio: 1.08,
+          childAspectRatio: 1.4,
           children: [for (final tile in tiles) _HubTile(tile)],
         ),
       ],

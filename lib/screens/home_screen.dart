@@ -11,6 +11,9 @@ import '../theme/app_theme.dart';
 import '../widgets/dialogs.dart';
 import '../widgets/glass.dart';
 import 'player_screen.dart';
+import 'rescue_screen.dart';
+import 'settings/plan_page.dart';
+import 'settings/settings_kit.dart';
 
 String money(AppState app, double v) {
   final cur = app.profile?.currency ?? '';
@@ -39,7 +42,6 @@ class _HomeScreenState extends State<HomeScreen> {
     final hour = DateTime.now().hour;
     final greet = hour < 5 ? 'Still up' : hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : hour < 22 ? 'Good evening' : 'Good night';
     final affirmation = lib.affirmationOfDay(null, _shift, app.settings.customAffirmations);
-    final rescue = kSessions.firstWhere((s) => s.id == 'rescue');
     final suggested = kSessions.firstWhere((s) => s.id == (hour < 11 ? 'morning' : hour >= 21 ? 'sleep' : 'core'));
 
     return ListView(
@@ -69,7 +71,7 @@ class _HomeScreenState extends State<HomeScreen> {
           tint: BA.crimson,
           radius: 30,
           padding: const EdgeInsets.fromLTRB(20, 18, 20, 14),
-          onTap: () => PlayerScreen.open(context, rescue),
+          onTap: () => RescueScreen.open(context),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               Container(
@@ -83,7 +85,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text("I'm having a craving", style: Theme.of(context).textTheme.titleLarge),
                   const SizedBox(height: 2),
-                  Text('Start a 5-minute rescue. Breathing, voice, calm visuals.', style: Theme.of(context).textTheme.bodySmall),
+                  Text('Delay, breathe, follow your plan, reach someone.', style: Theme.of(context).textTheme.bodySmall),
                 ]),
               ),
               const Icon(Icons.chevron_right_rounded, color: Colors.white70),
@@ -104,6 +106,8 @@ class _HomeScreenState extends State<HomeScreen> {
             ]),
           ]),
         ),
+        const SizedBox(height: 12),
+        _PlanCard(app: app),
         const SectionTitle('Your progress'),
         GridView.count(
           crossAxisCount: 2,
@@ -345,6 +349,55 @@ class _MilestoneCard extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Text('General estimates from public health sources; individual results vary.', style: Theme.of(context).textTheme.bodySmall),
+      ]),
+    );
+  }
+}
+
+
+/// Home card: nudges the user to make a trigger plan, then reminds them of it.
+class _PlanCard extends StatelessWidget {
+  final AppState app;
+  const _PlanCard({required this.app});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final plans = app.profile?.plans ?? const <String, String>{};
+    final counts = app.triggerCounts;
+    // Most common trigger first (from logs), else any plan.
+    String? top;
+    if (counts.isNotEmpty) {
+      top = (counts.entries.toList()..sort((a, b) => b.value.compareTo(a.value))).first.key;
+    }
+    final hasPlan = plans.isNotEmpty;
+    final String title;
+    final String sub;
+    if (!hasPlan) {
+      title = 'Make your trigger plan';
+      sub = 'Two minutes now makes a craving much easier to beat later.';
+    } else if (top != null && plans[top] == null) {
+      title = 'Plan for "$top"';
+      sub = 'This is your most common trigger. Decide what you will do instead.';
+    } else {
+      final k = top != null && plans[top] != null ? top : plans.keys.first;
+      title = 'When $k hits';
+      sub = plans[k]!;
+    }
+    return GlassCard(
+      padding: const EdgeInsets.fromLTRB(18, 14, 14, 14),
+      onTap: () => openSettingsPage<void>(context, const PlanPage()),
+      child: Row(children: [
+        const IconBadge(Icons.psychology_alt_rounded, color: BA.greenSoft, size: 44),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(title, style: t.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+            const SizedBox(height: 2),
+            Text(sub, maxLines: 2, overflow: TextOverflow.ellipsis, style: t.bodySmall),
+          ]),
+        ),
+        const Icon(Icons.chevron_right_rounded, color: Colors.white54),
       ]),
     );
   }

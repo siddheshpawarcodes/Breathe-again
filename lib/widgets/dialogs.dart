@@ -5,6 +5,7 @@ import '../content/content.dart';
 import '../data/app_state.dart';
 import '../theme/app_theme.dart';
 import 'glass.dart';
+import 'plan_sheet.dart';
 
 const List<String> kMoods = ['😣', '😕', '😐', '🙂', '😄'];
 const List<String> kMoodNames = ['Rough', 'Low', 'Okay', 'Good', 'Great'];
@@ -106,6 +107,44 @@ Future<void> showCravingLogSheet(BuildContext context) async {
   );
 }
 
+/// Logs a craving that was ridden out: how strong, what set it off.
+/// Returns true if saved.
+Future<bool> showCravingWinSheet(BuildContext context, {String? trigger, int durationSec = 0}) async {
+  final app = context.read<AppState>();
+  var intensity = 6.0;
+  var picked = trigger;
+  var saved = false;
+  await showGlassSheet<void>(
+    context,
+    builder: (ctx) => StatefulBuilder(builder: (ctx, set) {
+      return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Center(child: const Icon(Icons.emoji_events_rounded, size: 44, color: BA.greenSoft)),
+        const SizedBox(height: 8),
+        Center(child: Text('You rode it out.', style: Theme.of(ctx).textTheme.titleLarge)),
+        const SizedBox(height: 4),
+        Center(child: Text('Each craving you outlast weakens the habit.', style: Theme.of(ctx).textTheme.bodyMedium)),
+        const SizedBox(height: 18),
+        Text('How strong was it at its peak? ${intensity.round()}/10', style: Theme.of(ctx).textTheme.titleMedium),
+        Slider(value: intensity, min: 1, max: 10, divisions: 9, onChanged: (v) => set(() => intensity = v)),
+        Text('What set it off?', style: Theme.of(ctx).textTheme.titleMedium),
+        const SizedBox(height: 10),
+        TriggerWrap(options: triggerOptions(app), selected: picked, onChanged: (v) => set(() => picked = v)),
+        const SizedBox(height: 18),
+        GlassButton(
+          label: 'Log this win',
+          icon: Icons.check_rounded,
+          onPressed: () {
+            app.logCraving(intensity: intensity.round(), trigger: picked, resisted: true, durationSec: durationSec);
+            saved = true;
+            Navigator.pop(ctx);
+          },
+        ),
+      ]);
+    }),
+  );
+  return saved;
+}
+
 /// Compassionate slip flow. A slip is data, not failure.
 Future<bool> showSlipSheet(BuildContext context) async {
   final app = context.read<AppState>();
@@ -160,6 +199,16 @@ Future<bool> showSlipSheet(BuildContext context) async {
       ]);
     }),
   );
+  // A slip is most useful as a lesson: turn it into a stronger plan.
+  if (saved && trigger != null && context.mounted) {
+    await showPlanEditSheet(
+      context,
+      trigger!,
+      title: 'Make a stronger plan for next time',
+      intro: 'You slipped around "${trigger!}". '
+          '${app.profile?.plans[trigger!] != null ? 'Your current plan is below. What would make it easier to follow?' : 'What will you do instead next time?'}',
+    );
+  }
   return saved;
 }
 

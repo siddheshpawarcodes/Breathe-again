@@ -78,12 +78,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
     app.updateSettings((s) {
       s.remindersOn = _remind;
+      s.riskReminders = _remind;
       s.reminderHour = _remindAt.hour;
       s.reminderMinute = _remindAt.minute;
     });
     if (_remind) {
       final ok = await Notifier.requestPermission();
-      if (!ok) app.updateSettings((s) => s.remindersOn = false);
+      if (!ok) {
+        app.updateSettings((s) {
+          s.remindersOn = false;
+          s.riskReminders = false;
+        });
+      }
     }
     await app.completeOnboarding(profile);
     Notifier.sync(app, lib);

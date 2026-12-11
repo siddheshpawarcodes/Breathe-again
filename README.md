@@ -93,18 +93,16 @@ fainter or stronger, change `_k` in `_ScenePainter`.
 23 needs a newer Android Gradle plugin and compileSdk 37 than this project
 uses. Release APK: `flutter build apk --release` (no INTERNET permission).
 
-## Calm voice (on-device)
+## Built to actually help you quit
 
-The calm female voice is the Piper `hfc_female` (medium, en_US) model run on the
-phone through sherpa-onnx (`sherpa_onnx` is pinned to 1.13.8, because 2.x removed
-the built-in phonemizer this model needs). Nothing is downloaded at run time.
-
-The model (`assets/voice/`) is trained on the Hi-Fi Captain dataset and is licensed
-**CC BY-NC-SA 4.0**: attribution, non-commercial use, share-alike. See
-`assets/voice/MODEL_CARD.txt`. Everything else in this repository is the app's own code.
-
-## Settings
-
-Settings is a hub of tiles (Profile, Voice, Sound & scenes, Reminders, Privacy,
-My words, Data, About). Voice has pace (− / +), voice and background volume, and
-a preview for every voice. On Android the Google "tpc" voice is suggested by default.
+- **My quit plan** (Settings → My plan): pick what you will do instead for each trigger.
+  Plans show up in the craving rescue and in reminders.
+- **Craving rescue** (Home → "I'm having a craving", or long-press the app icon on Android):
+  a 10-minute delay with a breathing guide, your reasons, your plan, a "do this now" idea,
+  one-tap call or message to a person you choose, and the calming voice session.
+- **Before a hard hour**: the app learns, on the device only, when your cravings and slips
+  cluster and nudges you 10 minutes before (Settings → Reminders).
+- **Slips become plans**: after logging a slip, the app helps you write a stronger plan for that trigger.
+- **Support**: honest information on quit aids (nicotine replacement, varenicline, cytisine,
+  bupropion), national quitlines, your own helpline and a supporter. The app never sends anything:
+  calls and texts are made by you in the phone's own apps.

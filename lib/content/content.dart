@@ -336,3 +336,51 @@ const List<String> kRescueTips = [
   'Chew something: gum, fennel seeds, a carrot stick.',
   'Name it out loud: "This is withdrawal, not a need."',
 ];
+
+
+/// Practical "when this happens, I will..." ideas per trigger. The user picks
+/// one (or writes their own) in My quit plan.
+const Map<String, List<String>> kTriggerIdeas = {
+  'Stress': ['Take 10 slow breaths: in for 4, out for 6', 'Step outside and walk for 5 minutes', 'Stretch my neck and shoulders, then drink water'],
+  'After meals': ['Brush my teeth right after eating', 'Get up and wash the dishes or take a short walk', 'Chew gum or fennel seeds'],
+  'Tea / coffee': ['Switch to a different drink for now', 'Sit somewhere new and hold the cup in my other hand', 'Drink it while walking'],
+  'Alcohol': ['Stick to soft drinks for the first weeks', "Tell my friends I'm not smoking tonight", 'Step away from the group when the urge hits'],
+  'Social / friends': ["Tell my friends I've quit so nobody offers", 'Stand away from the smokers', 'Keep a drink in my hand'],
+  'Boredom': ['Keep a 5-minute task ready (tidy a drawer, a puzzle)', 'Message a friend', 'Play a short game'],
+  'Driving': ['Keep gum or a straw in the car', 'Put on a podcast or music I love', 'Clean the car so it no longer smells of smoke'],
+  'Work break': ['Take my break with non-smokers', 'Walk a lap or climb the stairs', 'Drink water or tea'],
+  'Anger': ['Count to 10 and breathe out slowly', 'Walk it off before I decide anything', 'Write down what I feel first'],
+  'Phone call': ['Keep my hands busy (doodle, squeeze a ball)', 'Walk while I talk'],
+  'Loneliness': ['Message someone I trust', 'Play a calming session', 'Step outside for some air'],
+  'Waking up': ['Drink a full glass of water first', 'Stretch for 2 minutes', 'Brush my teeth before anything else'],
+  'Before sleep': ['Play the Sleep session', 'Write in my journal', 'Brush my teeth and keep water by the bed'],
+};
+
+const List<String> kGenericIdeas = [
+  'Delay 10 minutes and breathe slowly',
+  'Drink a glass of cold water',
+  'Walk for 5 minutes',
+  'Message someone I trust',
+];
+
+/// Quick things to do in the middle of a craving (shown one at a time).
+const List<String> kDistractions = [
+  'Drink a full glass of cold water, slowly.',
+  'Walk for 3 minutes, even just around the room.',
+  'Do 10 slow squats or wall push-ups.',
+  'Wash your face and hands with cold water.',
+  'Chew gum, fennel seeds or a carrot stick.',
+  'Text or call someone you trust.',
+  'Tidy one small thing: a drawer, your desk.',
+  'Name 5 things you can see, 4 you can touch, 3 you can hear.',
+  'Hold an ice cube until it melts.',
+  'Brush your teeth.',
+];
+
+/// Well-known national quitlines. Numbers can change: the Support page tells
+/// the user to double-check and lets them save their own.
+const List<(String country, String name, String number)> kQuitlines = [
+  ('India', 'National Tobacco Quitline', '1800-11-2356'),
+  ('United Kingdom', 'NHS Smokefree helpline', '0300 123 1044'),
+  ('United States', '1-800-QUIT-NOW', '1-800-784-8669'),
+];

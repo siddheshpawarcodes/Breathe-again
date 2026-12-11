@@ -21,6 +21,10 @@ class Profile {
   List<String> reasons;
   List<String> triggers;
   int bestStreakMs; // longest finished streak, in ms
+  Map<String, String> plans; // trigger -> "when this happens, I will..."
+  String supportName; // someone to call in a craving
+  String supportPhone;
+  String quitline; // the user's own helpline number
 
   Profile({
     this.name = '',
@@ -34,9 +38,14 @@ class Profile {
     List<String>? reasons,
     List<String>? triggers,
     this.bestStreakMs = 0,
+    Map<String, String>? plans,
+    this.supportName = '',
+    this.supportPhone = '',
+    this.quitline = '',
   })  : firstQuitAt = firstQuitAt ?? quitAt,
         reasons = reasons ?? [],
-        triggers = triggers ?? [];
+        triggers = triggers ?? [],
+        plans = plans ?? {};
 
   factory Profile.fromJson(Map<String, dynamic> j) => Profile(
         name: (j['name'] ?? '') as String,
@@ -50,6 +59,10 @@ class Profile {
         reasons: _strs(j['reasons']),
         triggers: _strs(j['triggers']),
         bestStreakMs: (j['bestStreakMs'] ?? 0) as int,
+        plans: j['plans'] is Map ? {for (final e in (j['plans'] as Map).entries) e.key.toString(): e.value.toString()} : <String, String>{},
+        supportName: (j['supportName'] ?? '') as String,
+        supportPhone: (j['supportPhone'] ?? '') as String,
+        quitline: (j['quitline'] ?? '') as String,
       );
 
   Map<String, dynamic> toJson() => {
@@ -64,6 +77,10 @@ class Profile {
         'reasons': reasons,
         'triggers': triggers,
         'bestStreakMs': bestStreakMs,
+        'plans': plans,
+        'supportName': supportName,
+        'supportPhone': supportPhone,
+        'quitline': quitline,
       };
 }
 
@@ -206,6 +223,7 @@ class AppSettings {
   int reminderHour;
   int reminderMinute;
   bool discreetNotifications;
+  bool riskReminders; // nudge shortly before the user's learned risky hours
 
   // privacy
   bool lockOn;
@@ -233,6 +251,7 @@ class AppSettings {
     this.reminderHour = 9,
     this.reminderMinute = 0,
     this.discreetNotifications = true,
+    this.riskReminders = false,
     this.lockOn = false,
     this.pinHash,
     this.pinSalt,
@@ -261,6 +280,7 @@ class AppSettings {
       reminderHour: (j['reminderHour'] ?? 9) as int,
       reminderMinute: (j['reminderMinute'] ?? 0) as int,
       discreetNotifications: (j['discreetNotifications'] ?? true) as bool,
+      riskReminders: (j['riskReminders'] ?? false) as bool,
       lockOn: (j['lockOn'] ?? false) as bool,
       pinHash: j['pinHash'] as String?,
       pinSalt: j['pinSalt'] as String?,
@@ -287,6 +307,7 @@ class AppSettings {
         'reminderHour': reminderHour,
         'reminderMinute': reminderMinute,
         'discreetNotifications': discreetNotifications,
+        'riskReminders': riskReminders,
         'lockOn': lockOn,
         'pinHash': pinHash,
         'pinSalt': pinSalt,

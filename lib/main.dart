@@ -15,6 +15,7 @@ import 'screens/onboarding_screen.dart';
 import 'screens/settings/voice_page.dart';
 import 'screens/shell.dart';
 import 'services/notifier.dart';
+import 'services/quick_launch.dart';
 import 'theme/app_theme.dart';
 import 'widgets/glass.dart';
 
@@ -33,6 +34,10 @@ Future<void> main() async {
   await app.load();
   final lib = await ContentLibrary.load();
   final engine = SpeechEngines.create();
+
+  // Re-plan the "before a hard hour" reminders whenever a craving, slip or plan changes.
+  app.onRiskDataChanged = () => unawaited(Notifier.sync(app, lib));
+  unawaited(QuickLaunch.init());
 
   runApp(MultiProvider(
     providers: [

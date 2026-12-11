@@ -2,7 +2,9 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
+import '../services/quick_launch.dart';
 import '../theme/app_theme.dart';
+import 'rescue_screen.dart';
 import 'home_screen.dart';
 import 'journal_screen.dart';
 import 'settings_screen.dart';
@@ -18,6 +20,25 @@ class Shell extends StatefulWidget {
 
 class _ShellState extends State<Shell> {
   int _i = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    QuickLaunch.rescueRequested.addListener(_openRescueIfAsked);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _openRescueIfAsked());
+  }
+
+  @override
+  void dispose() {
+    QuickLaunch.rescueRequested.removeListener(_openRescueIfAsked);
+    super.dispose();
+  }
+
+  void _openRescueIfAsked() {
+    if (!mounted || !QuickLaunch.rescueRequested.value) return;
+    QuickLaunch.rescueRequested.value = false;
+    RescueScreen.open(context);
+  }
 
   static const _items = [
     (Icons.home_rounded, Icons.home_outlined, 'Home'),
