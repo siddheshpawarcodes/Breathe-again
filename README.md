@@ -1,5 +1,8 @@
 # Breath Again
 
+> **Working on this with an AI agent or as a new contributor?** Start with [`CLAUDE.md`](CLAUDE.md)
+> (rules, commands, code map), then [`docs/`](docs/) for architecture, decisions, the work log and the roadmap.
+
 A private, fully offline quit-smoking companion. Affirmations and "subconscious training" audio sessions play over
 calm, slowly changing full-screen visuals, with a craving-rescue mode, tracker and journal.
 
